@@ -26,6 +26,7 @@ echo "→ Помощник «Сейчас играет» (запускается
 clang -dynamiclib -fobjc-arc -O2 -mmacosx-version-min=15.0 -framework Foundation \
     -o "$APP/Contents/Resources/libnotchmedia.dylib" Helper/NowPlayingHelper.m
 cp Helper/LICENSE-cyclop.txt "$APP/Contents/Resources/"
+[ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -36,6 +37,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
     <key>CFBundleName</key><string>NotchApp</string>
     <key>CFBundleDisplayName</key><string>Чёлка</string>
     <key>CFBundleExecutable</key><string>NotchApp</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>1.1</string>
     <key>CFBundleVersion</key><string>2</string>

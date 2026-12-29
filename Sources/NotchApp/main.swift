@@ -321,6 +321,9 @@ final class NotchController: NSObject {
             menu.addItem(mi)
         }
         menu.addItem(.separator())
+        let guide = NSMenuItem(title: "Инструкция…", action: #selector(openGuide), keyEquivalent: "")
+        guide.target = self
+        menu.addItem(guide)
         menu.addItem(withTitle: "Выйти из NotchApp",
                      action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 
@@ -331,6 +334,10 @@ final class NotchController: NSObject {
     @objc private func showMenu() {
         state.tab = .home
         setExpanded(true)
+    }
+
+    @objc private func openGuide() {
+        NotchGuideController.shared.show()
     }
 
     @objc private func openWindow(_ sender: NSMenuItem) {
@@ -387,6 +394,7 @@ SnapController.shared.start()
 BackupMonitor.shared.start()
 
 let controller = NotchController()
+NotchGuideController.shared.showIfFirstLaunch()
 
 _ = NotificationCenter.default.addObserver(forName: NSApplication.willTerminateNotification,
                                            object: nil, queue: .main) { _ in
